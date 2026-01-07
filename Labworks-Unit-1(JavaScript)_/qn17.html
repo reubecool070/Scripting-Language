@@ -1,0 +1,34 @@
+<!--17. Write a JavaScript conditional statement to find the largest of five numbers. Display an 
+alert box to show the result taking input using prompt-->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Largest of 5 Numbers</title>
+</head>
+<body>
+    <h1>Largest of 5 Numbers</h1>
+    <script>
+        // Taking five numbers from user
+        let n1 = parseFloat(prompt("Enter first number:"));
+        let n2 = parseFloat(prompt("Enter second number:"));
+        let n3 = parseFloat(prompt("Enter third number:"));
+        let n4 = parseFloat(prompt("Enter fourth number:"));
+        let n5 = parseFloat(prompt("Enter fifth number:"));
+
+        // Find largest number
+        let largest = n1;
+
+        if (n2 > largest) largest = n2;
+        if (n3 > largest) largest = n3;
+        if (n4 > largest) largest = n4;
+        if (n5 > largest) largest = n5;
+
+        // Display result
+        alert("The largest number is: " + largest);
+
+    </script>
+</body>
+</html>

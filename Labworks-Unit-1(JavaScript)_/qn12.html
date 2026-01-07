@@ -1,0 +1,25 @@
+<!--12. Write a JavaScript function to check whether an `input` is an array or not-->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=<device-width>, initial-scale=1.0">
+    <title>Check Array or not</title>
+</head>
+<body>
+    <h1>Check Array or not</h1>
+    <script>
+        function isArray(input) {
+        return Array.isArray(input);
+        }
+
+        // Example usage:
+        console.log(isArray([1, 2, 3]));   // Output: true
+        console.log(isArray("Bhola"));     // Output: false
+        console.log(isArray({a: 1}));     // Output: false
+        console.log(isArray([]));          // Output: true
+
+    </script>
+</body>
+</html>

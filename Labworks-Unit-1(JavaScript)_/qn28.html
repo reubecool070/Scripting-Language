@@ -1,0 +1,108 @@
+<!--28. Develop the following application; use the following HTML elements to get started with. 
+You will get the same code on starter folder. Apply all the styles and functionality using 
+JavaScript only.
+a. The year color is changing every 1 second
+b. The date and time background color is changing every on seconds
+c. Completed challenge has background green
+d. Ongoing challenge has background yellow
+e. Coming challenges have background red
+<div class="wrapper">
+ <h1>Asabeneh Yetayeh challenges in 2020</h1>
+ <h2>30DaysOfJavaScript Challenge</h2>
+ <ul>
+ <li>Python Challenge Done</li>
+ <li>JavaScript Challenge Ongoing</li>
+ <li>React Challenge Coming</li>
+ <li>FullStack Challenge Coming</li>
+ <li>DataAnalysis Challenge Coming</li>
+ <li>ReactNative Challenge Coming</li>
+ <li>MachineLearning Challenge Coming</li>
+ </ul>
+ </div>  -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>30 Days of JavaScript Challenge</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    padding: 20px;
+  }
+  .wrapper {
+    text-align: center;
+  }
+  ul {
+    list-style: none;
+    padding: 0;
+  }
+  li {
+    margin: 10px 0;
+    padding: 10px;
+    color: #fff;
+    font-weight: bold;
+  }
+</style>
+</head>
+<body>
+
+        <div class="wrapper">
+           <h1>Asabeneh Yetayeh challenges in <span id="year">2020</span></h1>
+           <h2 id="date-time">30DaysOfJavaScript Challenge</h2>
+               <ul>
+                 <li>Python Challenge Done</li>
+                 <li>JavaScript Challenge Ongoing</li>
+                 <li>React Challenge Coming</li>
+                 <li>FullStack Challenge Coming</li>
+                 <li>DataAnalysis Challenge Coming</li>
+                 <li>ReactNative Challenge Coming</li>
+                 <li>MachineLearning Challenge Coming</li>
+               </ul>
+        </div>
+
+    <script>
+            // Utility function to generate random color
+               function getRandomColor() {
+                   return '#' + Math.floor(Math.random() * 16777215).toString(16);
+                   }
+
+           // a. Year color changing every 1 second
+                let yearSpan = document.getElementById('year');
+                  setInterval(() => {
+                  yearSpan.style.color = getRandomColor();
+                  }, 1000);
+
+        // b. Date and time background color changing every 1 second
+                let dateTime = document.getElementById('date-time');
+                setInterval(() => {
+                dateTime.style.backgroundColor = getRandomColor();
+                }, 1000);
+
+        // c, d, e. Set challenge list backgrounds based on status
+            let challenges = document.querySelectorAll('ul li');
+
+            challenges.forEach((li) => {
+            let text = li.textContent.toLowerCase();
+              if (text.includes('done')) {
+               li.style.backgroundColor = 'green'; // Completed
+              } else if (text.includes('ongoing')) {
+                li.style.backgroundColor = 'yellow'; // Ongoing
+                li.style.color = '#000'; // Text readable on yellow
+              } else if (text.includes('coming')) {
+                li.style.backgroundColor = 'red'; // Coming
+              }
+              });
+
+       // Optional: update the date-time text with current time
+             function updateDateTime() {
+             let now = new Date();
+             dateTime.textContent = now.toLocaleString();
+             }
+             setInterval(updateDateTime, 1000);
+
+    </script>
+
+</body>
+</html>

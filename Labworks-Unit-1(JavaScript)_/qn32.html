@@ -1,0 +1,85 @@
+<!--32. Write JavaScript program to generate following program counter-->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Counter App</title>
+
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    text-align: center;
+    margin-top: 50px;
+  }
+
+  h2 {
+    margin-bottom: 20px;
+  }
+
+  .btn {
+    background: green;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    margin: 5px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 18px;
+  }
+
+  .counter-box {
+    background: pink;
+    padding: 10px 30px;
+    font-size: 22px;
+    font-weight: bold;
+    border-radius: 5px;
+    margin: 0 10px;
+    display: inline-block;
+  }
+
+  .reset-btn {
+    background: green;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    margin-top: 20px;
+    border-radius: 5px;
+    cursor: pointer;
+  }
+</style>
+</head>
+<body>
+
+         <h2>Counter App</h2>
+
+         <button class="btn" onclick="increase()">+</button>
+         <span class="counter-box" id="count">0</span>
+         <button class="btn" onclick="decrease()">-</button>
+
+         <br>
+
+         <button class="reset-btn" onclick="resetCounter()">Reset</button>
+
+    <script>
+        let counter = 0;
+
+          function increase() {
+             counter++;
+             document.getElementById("count").textContent = counter;
+             }
+
+          function decrease() {
+             counter--;
+             document.getElementById("count").textContent = counter;
+             }
+
+          function resetCounter() {
+             counter = 0;
+             document.getElementById("count").textContent = counter;
+             }
+    </script>
+
+</body>
+</html>

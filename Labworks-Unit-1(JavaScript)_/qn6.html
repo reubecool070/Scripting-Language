@@ -1,0 +1,37 @@
+<!--6. Write a JavaScript program to calculate number of days left until next Christmas. -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculate number of days left until christmas</title>
+</head>
+<body>
+    <h1>Calculate number of days left until christmas</h1>
+    <script>
+        function daysUntilNextChristmas() {
+        const today = new Date(); // current date
+        let christmas = new Date(today.getFullYear(), 11, 25); // December is month 11 (0-based index)
+
+        // If Christmas has already passed this year, calculate for next year
+        if (today > christmas) {
+        christmas.setFullYear(christmas.getFullYear() + 1);
+        }
+
+       // Calculate difference in milliseconds and convert to days
+       const oneDay = 1000 * 60 * 60 * 24;
+       const diffInTime = christmas - today;
+       const diffInDays = Math.ceil(diffInTime / oneDay);
+
+       console.log(`Today: ${today.toDateString()}`);
+       console.log(`Next Christmas: ${christmas.toDateString()}`);
+       console.log(`There are ${diffInDays} days left until Christmas!`);
+       }
+
+       // Example usage:
+       daysUntilNextChristmas();
+        
+    </script>
+</body>
+</html>

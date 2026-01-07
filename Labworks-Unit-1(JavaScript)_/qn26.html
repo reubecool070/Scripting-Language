@@ -1,0 +1,54 @@
+<!--26. Write a function called tenMostFrequentWords which get the ten most frequent word from 
+a string taking user input from user? -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>tenMostFrequentWords</title>
+</head>
+<body>
+    <h1>tenMostFrequentWords</h1>
+    <script>
+        function tenMostFrequentWords(text) {
+    // Convert to lowercase and remove punctuation
+        let cleanedText = text.toLowerCase().replace(/[^\w\s]/g, '');
+
+    // Split the text into words
+        let words = cleanedText.split(/\s+/);
+
+    // Count the frequency of each word
+        let wordCount = {};
+        words.forEach(word => {
+        if (wordCount[word]) {
+            wordCount[word]++;
+        } else {
+            wordCount[word] = 1;
+        }
+        });
+
+    // Convert the object into an array of [word, count] pairs
+        let wordArray = Object.entries(wordCount);
+
+    // Sort by frequency (descending)
+        wordArray.sort((a, b) => b[1] - a[1]);
+
+    // Get the top 10 words
+        let topTen = wordArray.slice(0, 10);
+
+        return topTen;
+       }
+
+    // Example: Get input from user using prompt
+       let userInput = prompt("Enter a string to analyze:");
+       let topWords = tenMostFrequentWords(userInput);
+
+       console.log("Top 10 most frequent words:");
+       topWords.forEach(([word, count], index) => {
+       console.log(`${index + 1}. ${word} - ${count} times`);
+       });
+
+    </script>
+</body>
+</html>

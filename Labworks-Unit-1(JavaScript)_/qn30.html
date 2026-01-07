@@ -1,0 +1,70 @@
+<!--30. Write JavaScript program that use countries array to display 50 countries into tabular
+format 6 countries in a row-->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Countries Table</title>
+<style>
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    margin-top: 20px;
+  }
+  td, th {
+    border: 1px solid #333;
+    padding: 10px;
+    text-align: center;
+  }
+  tr:nth-child(even) {
+    background-color: #f2f2f2;
+  }
+</style>
+</head>
+<body>
+
+          <h2>Countries Table (6 per row)</h2>
+          <div id="countries-table"></div>
+
+      <script>
+          let countries = [
+              "Afghanistan", "Albania", "Algeria", "Andorra", "Angola", "Antigua and Barbuda",
+              "Argentina", "Armenia", "Australia", "Austria", "Azerbaijan", "Bahamas",
+              "Bahrain", "Bangladesh", "Barbados", "Belarus", "Belgium", "Belize",
+              "Benin", "Bhutan", "Bolivia", "Bosnia and Herzegovina", "Botswana", "Brazil",
+              "Brunei", "Bulgaria", "Burkina Faso", "Burundi", "Cabo Verde", "Cambodia",
+              "Cameroon", "Canada", "Central African Republic", "Chad", "Chile", "China",
+              "Colombia", "Comoros", "Congo", "Costa Rica", "Croatia", "Cuba",
+              "Cyprus", "Czech Republic", "Denmark", "Djibouti", "Dominica", "Dominican Republic",
+              "Ecuador", "Egypt"
+            ];
+
+       // Create table element
+          let table = document.createElement('table');
+          let tbody = document.createElement('tbody');
+
+          for (let i = 0; i < countries.length; i += 6) {
+          let tr = document.createElement('tr');
+
+       // Add 6 countries per row
+          for (let j = i; j < i + 6; j++) {
+          let td = document.createElement('td');
+          if (countries[j]) {
+          td.textContent = countries[j];
+        } else {
+          td.textContent = ""; // empty cell if no country
+        }
+          tr.appendChild(td);
+        }
+
+          tbody.appendChild(tr);
+        }
+
+          table.appendChild(tbody);
+          document.getElementById('countries-table').appendChild(table);
+</script>
+
+</body>
+</html>

@@ -1,0 +1,152 @@
+<!--33. Write JavaScript program to create following calculator and calculate result accordingly-->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Green Calculator</title>
+
+<style>
+    body{
+        width: 100%;
+    }
+    .container{
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .calculator{
+        max-width: 300px;
+        height: 350px;
+        padding: 10px;
+        border: 1px solid black;
+        border-radius: 10px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+    }
+
+    .top{
+        display: flex;
+        justify-content: space-between;
+    }
+
+    .top .clear-btn{
+        width: 60px;
+    }
+
+    .bottom{
+        display: flex;
+        gap: 8px;
+    }
+
+    .left{
+        width: 80%;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        justify-content: space-between;
+    }
+
+    .right{
+        width: 20%;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        align-items: center;
+    }
+
+    .calculator input[type="text"]{
+        width: 75%;
+        height: 55px;
+        border: 1px solid black;
+        border-radius: 6px;
+        color: rgb(51, 51, 51);
+    }
+
+    .left .btn{
+        height: 60px;
+        width: 70px;
+    }
+
+    .right .btn{
+        height: 60px;
+        width: 60px;
+    }
+
+    .btn, .clear-btn{
+        background-color: rgb(0, 133, 49);
+        border-radius: 6px;
+        color: whitesmoke;
+        font-weight: bold;
+    }
+
+    .btn, .clear-btn, .calculator input[type="text"]{
+        font-size: 18px;
+    }
+</style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="calculator">
+            <div class="top">
+                <input type="text" id="display" disabled>
+                <button class="clear-btn" onclick="clearDisplay()">C</button>
+            </div>
+            
+            <div class="bottom">
+                <div class="left">
+                    <button class="btn" onclick="press('1')">1</button>
+                    <button class="btn" onclick="press('2')">2</button>
+                    <button class="btn" onclick="press('3')">3</button>
+                    <button class="btn" onclick="press('4')">4</button>
+                    <button class="btn" onclick="press('5')">5</button>
+                    <button class="btn" onclick="press('6')">6</button>
+                    <button class="btn" onclick="press('7')">7</button>
+                    <button class="btn" onclick="press('8')">8</button>
+                    <button class="btn" onclick="press('9')">9</button>
+                    <button class="btn" onclick="press('0')">0</button>
+                    <button class="btn" onclick="press('.')">.</button>
+                    <button class="btn" onclick="calculate()">=</button>
+                </div>
+
+                <div class="right">
+                    <button class="btn" onclick="press('/')">/</button>
+                    <button class="btn" onclick="press('*')">*</button>
+                    <button class="btn" onclick="press('-')">-</button>
+                    <button class="btn" onclick="press('+')">+</button>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+<script>
+    // Add input to display
+    function press(value) {
+        document.getElementById("display").value += value;
+    }
+
+    // Clear screen
+    function clearDisplay() {
+        document.getElementById("display").value = "";
+    }
+
+    // Calculate result
+    function calculate() {
+        let exp = document.getElementById("display").value;
+        try {
+            document.getElementById("display").value = eval(exp);
+        } catch {
+            document.getElementById("display").value = "Error";
+        }
+    }
+</script>
+
+</body>
+</html>
+

@@ -1,0 +1,38 @@
+<!--21. Write a JavaScript function to get the weekend date-->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Get Upcoming Weekend Dates</title>
+</head>
+<body>
+    <h1>Get Upcoming Weekend Dates</h1>
+    <script>
+        function getWeekendDates() {
+        let today = new Date();
+        let day = today.getDay(); // 0 = Sunday, 6 = Saturday
+
+        // Calculate next Saturday
+        let nextSaturday = new Date(today);
+        nextSaturday.setDate(today.getDate() + ((6 - day + 7) % 7));
+
+        // Calculate next Sunday
+        let nextSunday = new Date(today);
+        nextSunday.setDate(today.getDate() + ((7 - day) % 7));
+
+        return {
+        saturday: nextSaturday.toDateString(),
+        sunday: nextSunday.toDateString()
+        };
+        }
+
+        // Example usage:
+        let weekend = getWeekendDates();
+        console.log("Next Saturday:", weekend.saturday);
+        console.log("Next Sunday:", weekend.sunday);
+
+    </script>
+</body>
+</html>

@@ -1,0 +1,96 @@
+<!--27. Write JavaScript program to perform following steps of task for DOM manipulation
+a. Create an index.html file and put four p elements as above: Get the first paragraph 
+by using document.querySelector(tagname) and tag name
+b. Get each of the the paragraph using document.querySelector('#id') and by their id
+c. Get all the p as nodeList using document.querySelectorAll(tagname) and by their 
+tag name
+d. Loop through the nodeList and get the text content of each paragraph
+e. Set a text content to paragraph the fourth paragraph,Fourth Paragraph
+f. Set id and class attribute for all the paragraphs using different attribute setting 
+methods
+g. Change stye of each paragraph using JavaScript(eg. color, background, border, 
+font-size, font-family)
+h. Select all paragraphs and loop through each elements and give the first and third 
+paragraph a color of green, and the second and the fourth paragraph a red color
+i. Set text content, id and class to each paragraph  -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DOM Manipulation Example</title>
+  <style>
+    p { padding: 10px; margin: 5px 0; border: 1px solid #ccc; }
+  </style>
+</head>
+<body>
+
+            <!-- Four paragraph elements -->
+              <p id="p1">Paragraph 1</p>
+              <p id="p2">Paragraph 2</p>
+              <p id="p3">Paragraph 3</p>
+              <p id="p4">Paragraph 4</p>
+
+  <script>
+       // a. Get the first paragraph by tag name using querySelector
+             let firstPara = document.querySelector('p');
+             console.log("First paragraph using querySelector('p'):", firstPara);
+
+       // b. Get each paragraph by their ID
+             let para1 = document.querySelector('#p1');
+             let para2 = document.querySelector('#p2');
+             let para3 = document.querySelector('#p3');
+             let para4 = document.querySelector('#p4');
+             console.log(para1, para2, para3, para4);
+
+       // c. Get all paragraphs as NodeList
+             let allParas = document.querySelectorAll('p'); // using tag name
+             console.log("All paragraphs NodeList:", allParas);
+
+       // d. Loop through NodeList and log text content
+             allParas.forEach((p, index) => {
+             console.log(`Paragraph ${index+1} text:`, p.textContent);
+             });
+
+       // e. Set text content of fourth paragraph
+             para4.textContent = "Fourth Paragraph";
+
+       // f. Set id and class attribute for all paragraphs
+             allParas.forEach((p, index) => {
+             p.id = `para${index+1}`; // setting ID dynamically
+             p.className = `class${index+1}`; // setting class dynamically
+            });
+
+       // g. Change style of each paragraph
+             allParas.forEach((p) => {
+             p.style.color = "#000";               // default color
+             p.style.backgroundColor = "#f0f0f0"; // light gray background
+             p.style.border = "2px solid #333";
+             p.style.fontSize = "16px";
+             p.style.fontFamily = "Arial, sans-serif";
+             p.style.padding = "10px";
+             p.style.margin = "5px 0";
+             });
+
+       // h. Set first & third paragraph color green, second & fourth color red
+             allParas.forEach((p, index) => {
+                if (index === 0 || index === 2) {
+                  p.style.color = "green";
+                } else if (index === 1 || index === 3) {
+                  p.style.color = "red";
+                }
+             });
+
+       // i. Set text content, id, and class for each paragraph
+             allParas.forEach((p, index) => {
+             p.textContent = `This is paragraph number ${index+1}`;
+             p.id = `paraID${index+1}`;
+             p.className = `paraClass${index+1}`;
+             });
+
+             console.log("Final paragraphs after manipulation:", allParas);
+  </script>
+
+</body>
+</html>

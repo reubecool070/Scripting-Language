@@ -1,0 +1,29 @@
+<!--13. Write a simple JavaScript program to join all elements of the following array into a string-->
+
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Join Array Elements</title>
+</head>
+<body>
+
+<script>
+  // Sample array
+  let myArray = ["Red", "Green", "Blue", "Yellow"];
+
+  // Join elements into a single string (default = comma-separated)
+  let joinedString = myArray.join();
+
+  // You can also specify a separator:
+  let joinedWithSpace = myArray.join(" ");
+  let joinedWithDash = myArray.join("-");
+
+  // Output
+  document.write("Original Array: " + myArray + "<br><br>");
+  document.write("Joined (default): " + joinedString + "<br>");
+  document.write("Joined with space: " + joinedWithSpace + "<br>");
+  document.write("Joined with dash: " + joinedWithDash + "<br>");
+</script>
+
+</body>
+</html>

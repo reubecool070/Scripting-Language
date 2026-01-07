@@ -1,0 +1,45 @@
+<!--5. Write a JavaScript program to get the current date. Expected Output : mm-dd-yyyy, 
+mm/dd/yyyy or dd-mm-yyyy, dd/mm/yyyy, yyyy month date day -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Get current date in expected output</title>
+</head>
+<body>
+    <h1>Get current date in expected output</h1>
+    <script>
+        function getCurrentDateFormats() {
+        const today = new Date();
+
+        const dd = String(today.getDate()).padStart(2, '0');      // Day with leading zero
+        const mm = String(today.getMonth() + 1).padStart(2, '0'); // Month with leading zero
+        const yyyy = today.getFullYear();
+
+        const months = [
+        "January", "February", "March", "April", "May", "June",
+        "July", "August", "September", "October", "November", "December"
+        ];
+
+        // Different formats
+        const format1 = `${mm}-${dd}-${yyyy}`;
+        const format2 = `${mm}/${dd}/${yyyy}`;
+        const format3 = `${dd}-${mm}-${yyyy}`;
+        const format4 = `${dd}/${mm}/${yyyy}`;
+        const format5 = `${yyyy} ${months[today.getMonth()]} ${dd} ${today.toLocaleString('en-US', { weekday: 'long' })}`;
+
+        console.log("mm-dd-yyyy :", format1);
+        console.log("mm/dd/yyyy :", format2);
+        console.log("dd-mm-yyyy :", format3);
+        console.log("dd/mm/yyyy :", format4);
+        console.log("yyyy month date day :", format5);
+        }
+
+        // Example usage:
+        getCurrentDateFormats();
+
+    </script>
+</body>
+</html>

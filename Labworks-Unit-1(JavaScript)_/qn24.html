@@ -1,0 +1,56 @@
+<!--  24. Write a JavaScript program to perform following task.
+a. Create an empty object called dog
+b. Print the the dog object on the console
+c. Add name, legs, color, age and bark properties for the dog object. The bark 
+property is a method which return woof woof
+d. Get name, legs, color, age and bark value from the dog object
+e. Set new properties the dog object: breed, getDogInfo  -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dog Object</title>
+</head>
+<body>
+    <h1>Dog Object</h1>
+    <script>
+        // a. Create an empty object called dog
+              let dog = {};
+
+        // b. Print the empty dog object
+              console.log("Empty dog object:", dog);
+
+        // c. Add properties: name, legs, color, age, and bark method
+              dog.name = "Buddy";
+              dog.legs = 4;
+              dog.color = "Brown";
+              dog.age = 3;
+              dog.bark = function() {
+                 return "Woof Woof";
+              };
+
+        // Print the updated dog object
+              console.log("Dog object after adding properties:", dog);
+
+       // d. Get name, legs, color, age, and bark value
+              console.log("Name:", dog.name);
+              console.log("Legs:", dog.legs);
+              console.log("Color:", dog.color);
+              console.log("Age:", dog.age);
+              console.log("Bark:", dog.bark());
+
+       // e. Set new properties: breed and getDogInfo method
+              dog.breed = "Labrador";
+              dog.getDogInfo = function() {
+              return `My dog ${this.name} is a ${this.age}-year-old ${this.color} ${this.breed}.`;
+              };
+
+      // Display the new properties
+              console.log("Breed:", dog.breed);
+              console.log("Dog Info:", dog.getDogInfo());
+
+    </script>
+</body>
+</html>

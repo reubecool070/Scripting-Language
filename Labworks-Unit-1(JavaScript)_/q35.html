@@ -1,0 +1,68 @@
+<!--35. Create a digital clock using HTML, CSS and JavaScript-->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Digital Clock</title>
+  <style>
+
+    .container{
+      background: linear-gradient(rgb(248, 166, 248), rgb(183, 55, 234));
+      max-height: 500px;
+      padding: 50px;
+      max-width: 700px;
+      margin: auto;
+      border-radius: 10px;
+    }
+
+    .container, .separator, .hour, .min, .sec{
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+    }
+
+    h1{
+      text-align: center;
+    }
+
+    .clock{
+      width: 600px;
+      display: flex;
+      justify-content: space-evenly;
+      gap: 10px;
+    }
+
+    .separator{
+      width: 50px;
+      max-height: 150px;
+      font-size: 70px;
+      color: whitesmoke;
+    }
+
+    .hour, .min, .sec{
+      width: 150px;
+      height: 150px;
+      background-color: white;
+      border-radius: 10px;
+      font-size: 90px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Digital Clock</h1>
+  <div class="container">
+    <div class="clock">
+      <div class="hour"></div>
+      <div class="separator"><span>:</span></div>
+      <div class="min"></div>
+      <div class="separator"><span>:</span></div>
+      <div class="sec"></div>
+    </div>
+  </div>
+  <script src="./javascript/q35.js"></script>
+</body>
+</html>

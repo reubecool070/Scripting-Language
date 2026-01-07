@@ -1,0 +1,88 @@
+<!--31. Write JavaScript program that generate numbers from 1 to user input number and 
+marking evens, odds and prime numbers with three different colors-->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Number Generator</title>
+<style>
+  #container {
+    margin-top: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .box {
+    width: 60px;
+    height: 60px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 20px;
+    font-weight: bold;
+    border-radius: 8px;
+    color: white;
+  }
+
+  .even {
+    background-color: green;
+  }
+
+  .odd {
+    background-color: orange;
+  }
+
+  .prime {
+    background-color: red;
+  }
+</style>
+</head>
+<body>
+
+      <h2>Generate Numbers</h2>
+      <input type="number" id="userNumber" placeholder="Enter a number">
+      <button onclick="generateNumbers()">Generate</button>
+
+      <div id="container"></div>
+
+    <script>
+
+      // Function to check if a number is prime
+         function isPrime(num) {
+           if (num < 2) return false;
+            for (let i = 2; i <= Math.sqrt(num); i++) {
+           if (num % i === 0) return false;
+           }
+           return true;
+           }
+
+     // Main function
+         function generateNumbers() {
+         let limit = document.getElementById("userNumber").value;
+         let container = document.getElementById("container");
+          container.innerHTML = ""; // Reset
+
+         for (let i = 1; i <= limit; i++) {
+          let div = document.createElement("div");
+          div.classList.add("box");
+          div.textContent = i;
+
+         if (isPrime(i)) {
+           div.classList.add("prime");
+         } else if (i % 2 === 0) {
+           div.classList.add("even");
+         } else {
+           div.classList.add("odd");
+         }
+
+           container.appendChild(div);
+         }
+         }
+
+     </script>
+
+</body>
+</html>

@@ -1,0 +1,29 @@
+<!--8. Write a JavaScript program that accept two integers and display the larger and smaller.-->
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Compare Two Numbers</title>
+</head>
+<body>
+  <h2>Find the Larger and Smaller Number</h2>
+
+  <script>
+    // Get input from the user
+    let num1 = parseInt(prompt("Enter the first integer:"));
+    let num2 = parseInt(prompt("Enter the second integer:"));
+
+    // Compare and display results
+    if (num1 > num2) {
+      document.write("Larger number: " + num1 + "<br>");
+      document.write("Smaller number: " + num2);
+    } 
+    else if (num2 > num1) {
+      document.write("Larger number: " + num2 + "<br>");
+      document.write("Smaller number: " + num1);
+    } 
+    else {
+      document.write("Both numbers are equal!");
+    }
+  </script>
+</body>
+</html>

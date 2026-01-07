@@ -1,0 +1,77 @@
+<!--25. Create an object literal called personAccount. 
+It has firstName, lastName, incomes, 
+expenses properties and it has totalIncome, totalExpense, accountInfo,addIncome, 
+addExpense and accountBalance methods. Incomes is a set of incomes and its description 
+and expenses is a set of incomes and its description.-->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>personAccount Object</title>
+</head>
+<body>
+    <h1>personAccount Object</h1>
+    <script>
+           let personAccount = {
+           firstName: "Bhola",
+           lastName: "Thapa",
+           incomes: [
+              { amount: 50000, description: "Salary" },
+              { amount: 2000, description: "Freelance" }
+            ],
+            expenses: [
+              { amount: 15000, description: "Rent" },
+              { amount: 2000, description: "Utilities" }
+            ],
+
+             // Method to calculate total income
+                totalIncome: function() {
+                  return this.incomes.reduce((sum, income) => sum + income.amount, 0);
+                },
+
+             // Method to calculate total expenses
+                 totalExpense: function() {
+                  return this.expenses.reduce((sum, expense) => sum + expense.amount, 0);
+                 },
+
+             // Method to get account info
+                 accountInfo: function() {
+                    return `${this.firstName} ${this.lastName} has a total income of $${this.totalIncome()} 
+                    and total expenses of $${this.totalExpense()}.`;
+                   },
+
+             // Method to add income
+                 addIncome: function(amount, description) {
+                     this.incomes.push({ amount, description });
+                   },
+
+             // Method to add expense
+                 addExpense: function(amount, description) {
+                     this.expenses.push({ amount, description });
+                    },
+
+             // Method to get account balance
+                 accountBalance: function() {
+                     return this.totalIncome() - this.totalExpense();
+                    }
+            };
+
+            // Example usage:
+
+                 console.log(personAccount.accountInfo());   // Info about account
+                 console.log("Balance: $" + personAccount.accountBalance()); // Current balance
+
+             // Add new income
+                 personAccount.addIncome(3000, "Bonus");
+
+             // Add new expense
+                 personAccount.addExpense(1000, "Groceries");
+
+                 console.log(personAccount.accountInfo());
+                 console.log("Balance after updates: $" + personAccount.accountBalance());
+
+    </script>
+</body>
+</html>

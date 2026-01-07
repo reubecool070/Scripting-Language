@@ -1,0 +1,27 @@
+<!--9. Write a JavaScript program that accept three integers and display the larger and smaller.-->
+
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Find Largest and Smallest of Three Numbers</title>
+</head>
+<body>
+  <h2>Find the Largest and Smallest Number</h2>
+
+  <script>
+    // Get input from the user
+    let num1 = parseInt(prompt("Enter the first integer:"));
+    let num2 = parseInt(prompt("Enter the second integer:"));
+    let num3 = parseInt(prompt("Enter the third integer:"));
+
+    // Find largest and smallest using Math functions
+    let largest = Math.max(num1, num2, num3);
+    let smallest = Math.min(num1, num2, num3);
+
+    // Display results
+    document.write("Numbers entered: " + num1 + ", " + num2 + ", " + num3 + "<br><br>");
+    document.write("Largest number: " + largest + "<br>");
+    document.write("Smallest number: " + smallest);
+  </script>
+</body>
+</html>

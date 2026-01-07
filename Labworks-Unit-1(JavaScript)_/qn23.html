@@ -1,0 +1,26 @@
+<!--23. Write a JavaScript function to remove specified number of characters from a string-->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Remove N Characters</title>
+</head>
+<body>
+    <h1>Remove N Characters</h1>
+    <script>
+        function removeChars(str, num) {
+           // Remove 'num' characters from the start of the string
+           return str.slice(num);
+        }
+
+         // Example usage:
+        let original = "Hello, World!";
+        console.log(removeChars(original, 7)); // Output: "World!"
+        console.log(removeChars(original, 0)); // Output: "Hello, World!"
+        console.log(removeChars(original, 5)); // Output: ", World!"
+
+    </script>
+</body>
+</html>

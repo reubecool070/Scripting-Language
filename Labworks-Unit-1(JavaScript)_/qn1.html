@@ -1,0 +1,22 @@
+<!--1. Write a JavaScript function that reverse a number.-->
+<!DOCTYPE html>
+<html>
+<head>
+  <title>reverseNumber</title>
+</head>
+<body>
+  <h2>Check console for output</h2>
+  <h3>Reverse Number</h3>
+  <script >
+    function reverseNumber(num) {
+    let rev = 0;
+    while (num !== 0) {
+        rev = rev * 10 + num % 10;
+        num = Math.floor(num / 10);
+    }
+    return rev;
+    }
+     console.log(reverseNumber(9876)); // Output: 6789
+    </script>
+</body>
+</html>

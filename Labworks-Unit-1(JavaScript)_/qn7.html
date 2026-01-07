@@ -1,0 +1,32 @@
+<!--7. Write a JavaScript program to calculate addition, subtraction, multiplication and division 
+of two numbers (input from user). -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>perform opertion like add,sub,mul,division of two numbers</title>
+</head>
+<body>
+    <h1>perform opertion like add,sub,mul,division of two numbers</h1>
+    <script>
+      // Get user input
+    let num1 = parseFloat(prompt("Enter the first number:"));
+    let num2 = parseFloat(prompt("Enter the second number:"));
+
+    // Perform calculations
+    let addition = num1 + num2;
+    let subtraction = num1 - num2;
+    let multiplication = num1 * num2;
+    let division = num2 !== 0 ? (num1 / num2) : "Cannot divide by zero!";
+
+    // Display results
+    document.write("<h3>Results:</h3>");
+    document.write("Addition: " + addition + "<br>");
+    document.write("Subtraction: " + subtraction + "<br>");
+    document.write("Multiplication: " + multiplication + "<br>");
+    document.write("Division: " + division + "<br>");  
+    </script>
+</body>
+</html>

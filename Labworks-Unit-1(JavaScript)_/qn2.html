@@ -1,0 +1,26 @@
+<!--2. Write a JavaScript function that returns a passed string with letters in alphabetical order.
+Example string: 'webmaster' 
+Expected Output: 'abeemrstw-->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alphabetical order</title>
+</head>
+<body>
+    <h3>Alphabetical order</h3>
+    <script>
+        function sortStringAlphabetically(str) {
+  // Convert string to lowercase, split into characters, sort, then join back
+         return str.split('').sort().join('');
+         }
+
+  // Example usage:
+          let example = 'scripting';
+          console.log(sortStringAlphabetically(example)); 
+
+    </script>
+</body>
+</html>

@@ -1,0 +1,38 @@
+<!--15. Write a JavaScript program to display the colors in the following way : 
+Here is the sample array: color = ["Blue ", "Green", "Red", "Orange", "Violet", "Indigo", "Yellow "];
+ o = ["th","st","nd","rd"] Output "1st choice is Blue ." "2nd choice is Green." "3rd choice is Red." -->
+
+ <!DOCTYPE html>
+ <html lang="en">
+ <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Display the color as given </title>
+ </head>
+ <body>
+    <h1>Display the color as given</h1>
+    <script>
+        var color = ["Blue", "Green", "Red", "Orange", "Violet", "Indigo", "Yellow"];
+        var o = ["th", "st", "nd", "rd"];
+
+        for (var i = 0; i < color.length; i++) {
+        var position = i + 1;
+
+        // Determine suffix
+        var suffix;
+        if (position == 1) {
+        suffix = o[1];   // 'st'
+        } else if (position == 2) {
+          suffix = o[2];   // 'nd'
+        } else if (position == 3) {
+          suffix = o[3];   // 'rd'
+        } else {
+          suffix = o[0];   // 'th'
+        }
+
+          console.log(position + suffix + " choice is " + color[i] + ".");
+        }
+
+    </script>
+ </body>
+ </html>

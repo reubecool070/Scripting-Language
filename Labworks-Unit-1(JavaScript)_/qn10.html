@@ -1,0 +1,33 @@
+<!--10. Write a JavaScript program that accept n number of integers into array and display the 
+larger.-->
+
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Find Largest Number in Array</title>
+</head>
+<body>
+  <h2>Find the Largest Number in an Array</h2>
+
+  <script>
+    // Ask user how many numbers they want to enter
+    let n = parseInt(prompt("How many numbers do you want to enter?"));
+
+    // Initialize an empty array
+    let numbers = [];
+
+    // Get numbers from user
+    for (let i = 0; i < n; i++) {
+      let num = parseFloat(prompt(`Enter number ${i + 1}:`));
+      numbers.push(num);
+    }
+
+    // Find the largest number using Math.max and spread operator
+    let largest = Math.max(...numbers);
+
+    // Display results
+    document.write("Numbers entered: " + numbers.join(", ") + "<br>");
+    document.write("Largest number: " + largest);
+  </script>
+</body>
+</html>

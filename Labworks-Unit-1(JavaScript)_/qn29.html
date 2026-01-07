@@ -1,0 +1,71 @@
+<!--29. Create a div container on HTML document and create 0 to 100 numbers dynamically and 
+append to the container div.
+a. Even numbers background is green
+b. Odd numbers background is yellow
+c. Prime numbers background is red -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Numbers 0 to 100</title>
+<style>
+  #container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-top: 20px;
+  }
+  .number {
+    width: 40px;
+    height: 40px;
+    line-height: 40px;
+    text-align: center;
+    font-weight: bold;
+    border-radius: 5px;
+    color: #fff;
+  }
+</style>
+</head>
+<body>
+
+        <h2>Numbers 0 to 100</h2>
+        <div id="container"></div>
+
+    <script>
+       // Function to check if a number is prime
+           function isPrime(n) {
+             if (n < 2) return false;
+             for (let i = 2; i <= Math.sqrt(n); i++) {
+             if (n % i === 0) return false;
+            }
+             return true;
+           }
+
+       // Get container div
+          let container = document.getElementById('container');
+
+       // Create numbers from 0 to 100
+          for (let i = 0; i <= 100; i++) {
+          let numDiv = document.createElement('div');
+          numDiv.className = 'number';
+          numDiv.textContent = i;
+
+       // Assign background color
+          if (isPrime(i)) {
+          numDiv.style.backgroundColor = 'red';
+       } else if (i % 2 === 0) {
+          numDiv.style.backgroundColor = 'green';
+       } else {
+          numDiv.style.backgroundColor = 'yellow';
+          numDiv.style.color = '#000'; // make text readable on yellow
+       }
+
+       // Append to container
+          container.appendChild(numDiv);
+        }
+    </script>
+
+</body>
+</html>

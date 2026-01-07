@@ -1,0 +1,32 @@
+<!--18. Write a JavaScript function to get difference between two dates in days.-->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Difference Between Two Dates (in Days)</title>
+</head>
+<body>
+    <h1>Difference Between Two Dates (in Days)</h1>
+    <script>
+        function dateDiffInDays(date1, date2) {
+           // Convert both dates to milliseconds
+           let d1 = new Date(date1);
+           let d2 = new Date(date2);
+
+           // Calculate difference in milliseconds
+           let diffTime = Math.abs(d2 - d1);
+
+           // Convert ms to days
+           let diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+
+           return diffDays;
+        }
+
+           // Example usage:
+           console.log(dateDiffInDays("2025-11-14", "2025-12-15"));  // Output: 14
+
+    </script>
+</body>
+</html>
